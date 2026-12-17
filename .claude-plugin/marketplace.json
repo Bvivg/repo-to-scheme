@@ -1,0 +1,15 @@
+{
+  "name": "bp",
+  "description": "Скиллы для бот-платформы",
+  "owner": {
+    "name": "Bvivg",
+    "url": "https://github.com/Bvivg"
+  },
+  "plugins": [
+    {
+      "name": "bp",
+      "source": "./",
+      "description": "Скиллы для бот-платформы: перенос сервисов в схемы и разбор схем"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "bp",
+  "version": "0.1.0",
+  "description": "Скиллы для бот-платформы: перенос сервисов в схемы и разбор схем",
+  "author": {
+    "name": "Bvivg"
+  }
+}

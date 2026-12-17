@@ -1,15 +1,15 @@
 ---
-name: repo-to-scheme
-description: "Переводит LLM-сервис из репозитория в схемы бот-платформы и сверяет с оригиналом. Для «repo-to-scheme», «переведи репозиторий в схему», «перенеси сервис на платформу», «сравни схему с оригиналом»."
+name: port
+description: "Переводит LLM-сервис из репозитория в схемы бот-платформы и сверяет с оригиналом. Для «bp:port», «repo-to-scheme», «переведи репозиторий в схему», «перенеси сервис на платформу», «сравни схему с оригиналом»."
 ---
 
-# repo-to-scheme
+# Port
 
 Вход: путь к репозиторию (аргумент или из сообщения), по желанию — сколько повторов в замере (по умолчанию 3) и какая модель (по умолчанию та, на которой поднимется оригинал).
 
 Рабочая папка `W` = `~/Developer/yaros/research/repo-to-scheme/<имя репозитория>/`; нет `~/Developer/yaros` — `~/repo-to-scheme/<имя репозитория>/`. Там появятся `frame-types.json`, `inventory.json`, `scenarios.md`, `spec.json`, `spec.resolved.json`, `smoke.json`, `bench.json`, `benchmark.md`, `report.md` и, если платформе чего-то не хватает, `platform-gaps.md`. Репозиторий только читается; исключение — адреса для схемы, согласованные в Step 4.
 
-Скрипты лежат в `scripts/` рядом с этим SKILL.md: в Claude Code это `${CLAUDE_SKILL_DIR}/scripts`, в Codex — `$CODEX_HOME/skills/repo-to-scheme/scripts` (`CODEX_HOME` не задан — `~/.codex`). Переменные шелла между вызовами не сохраняются, поэтому начинай каждую команду с `S=<путь к scripts>; W=<рабочая папка>; export BOT_PLATFORM_MCP_SERVER=<имя подключения>;`. Имя по умолчанию — `bot-platform`; без `export` скрипты уйдут на него, даже если выбран другой стенд. Запускай скрипты только через `uv run -q --no-project python` (системный `python3` — Homebrew или 3.9, на них нельзя). Скрипты сами ходят в MCP `bot-platform`: адрес и ключ берут из `BOT_PLATFORM_MCP_URL` + `BOT_PLATFORM_MCP_TOKEN` (если заданы, имя подключения не действует), иначе из `~/.claude.json`, иначе из `$CODEX_HOME/config.toml`. Любой инструмент MCP можно вызвать без самого MCP: `uv run -q --no-project python $S/mcp_call.py <tool> args.json`.
+Скрипты лежат в `scripts/` рядом с этим SKILL.md: в Claude Code это `${CLAUDE_SKILL_DIR}/scripts`, в Codex — `$CODEX_HOME/skills/port/scripts` (`CODEX_HOME` не задан — `~/.codex`). Переменные шелла между вызовами не сохраняются, поэтому начинай каждую команду с `S=<путь к scripts>; W=<рабочая папка>; export BOT_PLATFORM_MCP_SERVER=<имя подключения>;`. Имя по умолчанию — `bot-platform`; без `export` скрипты уйдут на него, даже если выбран другой стенд. Запускай скрипты только через `uv run -q --no-project python` (системный `python3` — Homebrew или 3.9, на них нельзя). Скрипты сами ходят в MCP `bot-platform`: адрес и ключ берут из `BOT_PLATFORM_MCP_URL` + `BOT_PLATFORM_MCP_TOKEN` (если заданы, имя подключения не действует), иначе из `~/.claude.json`, иначе из `$CODEX_HOME/config.toml`. Любой инструмент MCP можно вызвать без самого MCP: `uv run -q --no-project python $S/mcp_call.py <tool> args.json`.
 
 Вопрос человеку: в Claude Code — `AskUserQuestion`; в Codex — задай тот же вопрос текстом с вариантами и закончи ход, дальше не иди без ответа.
 
