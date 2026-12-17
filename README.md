@@ -12,13 +12,13 @@
 Claude Code:
 
 ```bash
-git clone git@github.com:Bvivg/repo-to-scheme.git ~/.claude/skills/repo-to-scheme
+git clone https://github.com/Bvivg/repo-to-scheme.git ~/.claude/skills/repo-to-scheme
 ```
 
 Codex:
 
 ```bash
-git clone git@github.com:Bvivg/repo-to-scheme.git ~/.codex/skills/repo-to-scheme
+git clone https://github.com/Bvivg/repo-to-scheme.git ~/.codex/skills/repo-to-scheme
 ```
 
 Обновить: `git pull` в этой папке. После установки откройте новую сессию.
